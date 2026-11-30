@@ -5,6 +5,8 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies, so you can op
 ## Files
 
 - `index.html`: the whole site (styles, content and script).
+- `terminal.js`: the drop-down terminal.
+- `og.jpg`, `tools/og.html`, `tools/make-og.mjs`: the link-preview image and the template and script that make it.
 - `assets/`: screenshots and photos.
 - `play/nebula-web.html`: the original single-file web edition of Nebula Requiem, copied from its repository. The "play in browser" button on its card opens this page.
 - `assets/aegis/cover.jpg`: a screenshot of the live Aegis game. `assets/rogic-esp/cover.jpg`: the 3D render of the carrier PCB v1.4 from the rogic_to_esp repository.
@@ -20,6 +22,8 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies, so you can op
 - **Distinctions:** the `AWARDS` list in the same script, newest first. Each entry has a `when` ("YYYY-MM", or "YYYY" when the month is unknown) that places it in the timeline with a ★, a `rank` (the big mark on the left), a `rankNote`, a `date`, a `title`, a `role`, a `text` and optional `links`; `top: true` gives it the highlighted border. A project with an `award` field gets a badge on its card that links to this section. The short summary in the hero (`v_awards`) and the `<noscript>` line in the section are written by hand, so update them too.
 - **Tools list:** edit `STACK` in the same script.
 - **Images:** `assets/`. The Nebula Requiem screenshots come from that repository's `docs/media`.
+- **Terminal:** `terminal.js` is the drop-down terminal. It opens with `~` (or `` ` ``), the `>_` button in the header, or a link to `…/#terminal`. It reads `PROJECTS`, `AWARDS`, `STACK` and `KINDS`, so new projects and awards appear in it by themselves. To add a command, add an entry to `COMMANDS` in `terminal.js`: `name: { help: L("English", "Ελληνικά"), run: (args) => "html" }`. Pass every text through `esc()`, add `hidden: true` for an easter egg, and add `args: () => [...]` to let Tab complete its argument. Its styles are under "the drop-down terminal" in the `<style>` block.
+- **Link preview:** the `og:` tags in `<head>` and `og.jpg` (1200×630) are what Instagram, Viber, Discord, Messenger and LinkedIn show when someone shares the link. To change the image, edit `tools/og.html` and run `node tools/make-og.mjs` (you only need to install Playwright the first time: `npm i -D playwright && npx playwright install chromium`). Apps cache previews, so a new image can take a while to appear. Facebook's Sharing Debugger can refresh it.
 - **Colors and fonts:** the tokens at the top of the `<style>` block. The page follows the visitor's light or dark setting, and the button in the header overrides it.
 
 ## Publish on GitHub Pages

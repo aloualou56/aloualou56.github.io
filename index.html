@@ -6,6 +6,21 @@
 <title>Elias · aloualou56</title>
 <meta name="description" content="Elias, a second-year student at the International Hellenic University (ΔΙΠΑΕ Σερρών) and a teacher in the Robotic Sports department of M.G.S. Panserraikos in Serres, builds games, web apps and small hardware gadgets. Winner of the ARGUS Open Innovation Challenge 2026. Projects, distinctions, tech stack and contact.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0c0f'/%3E%3Cpath d='M8 10l7 6-7 6' fill='none' stroke='%23fb4362' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 23h8' stroke='%23ece5e9' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://aloualou56.github.io/">
+<meta name="theme-color" content="#0e0c0f">
+<!-- Link preview (Instagram, Viber, Discord, Messenger, LinkedIn...). og.jpg is made from tools/og.html, see README. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aloualou56">
+<meta property="og:title" content="Elias Akritidis · aloualou56">
+<meta property="og:description" content="I build games, web apps and hardware gadgets. Student at IHU Serres, robotics teacher, 1st place at the ARGUS Open Innovation Challenge 2026.">
+<meta property="og:url" content="https://aloualou56.github.io/">
+<meta property="og:image" content="https://aloualou56.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Elias Akritidis · I build games, web apps and hardware gadgets · 1st place, ARGUS 2026">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
@@ -342,6 +357,39 @@ h3 { margin: 0; font: 700 1.05rem/1.3 var(--font); letter-spacing: -0.01em; }
 .badge::before { content: "★"; }
 .now .what-t { margin: 0; color: var(--fg); }
 @media (max-width: 480px) { .entry, .now { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 12px; } }
+/* the drop-down terminal (terminal.js) */
+.term-btn { font: 700 0.75rem/1 var(--font); letter-spacing: -0.02em; color: var(--accent); }
+.term-btn[aria-expanded="true"] { background: var(--bg-3); }
+.term-root { position: fixed; inset: 0; z-index: 50; }
+.term-backdrop { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 55%, transparent); opacity: 0; transition: opacity 0.2s ease; }
+.term { position: absolute; top: 0; left: 50%; display: flex; flex-direction: column; width: min(980px, calc(100% - 2 * var(--gutter))); height: min(62vh, 620px); border: 1px solid var(--line-2); border-top: 0; border-radius: 0 0 8px 8px; background: var(--bg-2); box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); transform: translate(-50%, -104%); transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.term-root.is-open .term { transform: translate(-50%, 0); }
+.term-root.is-open .term-backdrop { opacity: 1; }
+.term-top { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 6px 0 14px; border-bottom: 1px solid var(--line); background: var(--bg-3); color: var(--muted); font-size: 0.8125rem; }
+.term-dots { display: flex; gap: 6px; } .term-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); } .term-dots i:first-child { background: var(--accent); }
+.term-title { flex: 1; }
+.term-x { width: 36px; height: 36px; border: 0; background: none; color: var(--fg-2); font: 400 1.4rem/1 var(--font); cursor: pointer; border-radius: 3px; }
+.term-x:hover { background: var(--bg-2); color: var(--fg); }
+.term-scroll { flex: 1; overflow: auto; padding: 12px 16px 16px; overscroll-behavior: contain; font-size: 0.875rem; line-height: 1.6; cursor: text; }
+.term-o { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg-2); margin-bottom: 4px; }
+.term-o a { color: var(--cyan); text-underline-offset: 3px; }
+.term-o a.c-acc { color: var(--accent); text-decoration: none; }
+.term-o a.c-acc:hover { text-decoration: underline; }
+.term-echo { margin: 10px 0 2px; color: var(--fg); }
+.term-echo:first-child { margin-top: 0; }
+.term-line { display: flex; align-items: baseline; gap: 8px; }
+.term-ps { flex: none; color: var(--muted); white-space: nowrap; }
+.term-ps b { color: var(--green); font-weight: 600; } .term-ps i { font-style: normal; color: var(--cyan); } .term-ps em { font-style: normal; color: var(--accent); }
+#term-in { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--fg); font: inherit; caret-color: var(--accent); }
+.c-acc { color: var(--accent); } .c-cyan { color: var(--cyan); } .c-green { color: var(--green); } .c-amber { color: var(--amber); }
+.c-muted { color: var(--muted); } .c-fg { color: var(--fg); } .c-fg2 { color: var(--fg-2); } .c-red { color: var(--accent); }
+@media (max-width: 640px) {
+  .term { width: 100%; height: 100%; height: 100dvh; border: 0; border-radius: 0; padding-top: env(safe-area-inset-top, 0px); }
+  .term-scroll { font-size: 0.8125rem; }
+  #term-in { font-size: 16px; } /* no zoom-in on iOS */
+  .term-ps b { display: none; } /* short prompt on phones: ~$ */
+}
+@media (pointer: coarse) { .term-x { width: 44px; height: 44px; } }
 </style>
 </head>
 <body>
@@ -357,6 +405,7 @@ h3 { margin: 0; font: 700 1.05rem/1.3 var(--font); letter-spacing: -0.01em; }
       <a href="#timeline" data-i18n="nav_log">timeline</a>
       <a href="#contact" data-i18n="nav_contact">contact</a>
     </nav>
+    <button class="theme term-btn" id="term-btn" type="button" hidden aria-label="Open the terminal (shortcut: ~)" title="Terminal (~)" data-i18n-attr="aria-label:term_aria;title:term_title"><span aria-hidden="true">&gt;_</span></button>
     <button class="theme lang" id="lang" type="button" aria-label="Switch language to Greek (Ελληνικά)" title="Ελληνικά">ΕΛ</button>
     <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme" data-i18n-attr="aria-label:theme_aria">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
@@ -853,6 +902,7 @@ const EL = {
   nav_aria: "Ενότητες",
   nav_projects: "έργα", nav_awards: "διακρίσεις", nav_about: "σχετικά", nav_log: "χρονολόγιο", nav_contact: "επικοινωνία",
   theme_aria: "Εναλλαγή μεταξύ φωτεινού και σκούρου θέματος",
+  term_aria: "Άνοιγμα του τερματικού (συντόμευση: ~)", term_title: "Τερματικό (~)",
   eyebrow_1: "σπουδάζω και προγραμματίζω · 2ο έτος",
   eyebrow_2: "αυτή τη στιγμή στο ΔΙΠΑΕ Σερρών (IHU)",
   eyebrow_3: `διδάσκω: <a href="${TEAM_URL}" target="_blank" rel="noopener" hreflang="el">Panserraikos Robotic Sports</a>`,
@@ -1204,5 +1254,6 @@ captureEnglish();
 bindEvents();
 applyLang(detectLang(), { first: true });
 </script>
+<script src="terminal.js" defer></script>
 </body>
 </html>
